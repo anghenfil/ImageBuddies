@@ -1,0 +1,376 @@
+@font-face {
+    font-family: 'jersey10';
+    font-display: swap;
+    src: url('fonts/jersey-10-latin-400-normal.woff2') format('woff2'),
+         url('fonts/jersey-10-latin-400-normal.woff') format('woff'),
+         url('fonts/jersey-10-latin-400-normal.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Hack';
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    src: url('fonts/Hack-Regular.woff2') format('woff2'),
+         url('fonts/Hack-Regular.woff') format('woff'),
+         url('fonts/Hack-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Hack';
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+    src: url('fonts/Hack-Italic.woff2') format('woff2'),
+         url('fonts/Hack-Italic.woff') format('woff'),
+         url('fonts/Hack-Italic.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Hack';
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    src: url('fonts/Hack-Bold.woff2') format('woff2'),
+         url('fonts/Hack-Bold.woff') format('woff'),
+         url('fonts/Hack-Bold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Hack';
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+    src: url('fonts/Hack-BoldItalic.woff2') format('woff2'),
+         url('fonts/Hack-BoldItalic.woff') format('woff'),
+         url('fonts/Hack-BoldItalic.ttf') format('truetype');
+}
+
+:root {
+    --color-dark: #031202;
+    --color-neutral: #DFEED5;
+    --color-primary: #75B54B;
+    --color-additional-01: #13AEA3;
+    --color-additional-02: #999FCD;
+    --color-additional-03: #B78FBF;
+    --color-additional-04: #EB5D9D;
+    --color-additional-05: #EB6F83;
+    --color-additional-06: #F28931;
+    --color-additional-07: #FAB93E;
+    --color-additional-08: #7EAE83;
+    --color-additional-09: #3B5831;
+    --color-additional-10: #B69D93;
+    --color-additional-11: #584744;
+
+    --font-heading: 'jersey10', monospace;
+    --font-body: 'Hack', monospace;
+    --border-width: 2px;
+
+    /* Dark interface (styleguide p. 8) is the default */
+    --bg: var(--color-dark);
+    --text: var(--color-neutral);
+    --accent: var(--color-primary);
+    /* Outlined elements: green on dark, dark on light (styleguide "Nice Title 1") */
+    --outline: var(--color-primary);
+    --on-accent: var(--color-dark);
+    --muted: var(--color-additional-08);
+    --success: var(--color-primary);
+    --error: var(--color-additional-05);
+}
+
+/* Light interface (styleguide p. 9) */
+@media (prefers-color-scheme: light) {
+    :root {
+        --bg: var(--color-neutral);
+        --text: var(--color-dark);
+        --muted: var(--color-additional-09);
+        --outline: var(--color-dark);
+    }
+}
+
+/* ---------- Base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    display: flex;
+    justify-content: center;
+    padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+}
+
+main {
+    width: 100%;
+    max-width: 480px;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    letter-spacing: 0.025em;
+    line-height: 1;
+    margin: 0 0 16px;
+}
+
+h1 {
+    font-size: 3rem;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+h2 { font-size: 2rem; }
+
+/* (Sub-)subheadings: Hack Bold, underlined */
+h3 {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+a { color: var(--accent); }
+
+/* ---------- Header ---------- */
+
+.site-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 8px 0 24px;
+}
+
+.site-header h1 { margin: 0; }
+
+.site-header a { text-decoration: none; }
+
+.logo {
+    display: block;
+    width: 44px;
+    height: auto;
+    flex-shrink: 0;
+}
+
+/* ---------- Buttons ("Nice Title" boxes) ---------- */
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 64px;
+    padding: 12px 16px;
+    border: var(--border-width) solid var(--outline);
+    border-radius: 0;
+    background: transparent;
+    color: var(--outline);
+    font-family: var(--font-heading);
+    font-size: 1.9rem;
+    letter-spacing: 0.025em;
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color .1s, color .1s;
+}
+
+.btn.primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.btn:focus-visible {
+    outline: var(--border-width) solid var(--text);
+    outline-offset: 3px;
+}
+
+.btn:active:not(:disabled) {
+    background: var(--color-additional-08);
+    border-color: var(--color-additional-08);
+    color: var(--color-dark);
+}
+
+@media (hover: hover) {
+    .btn:hover:not(:disabled) {
+        background: var(--outline);
+        color: var(--bg);
+    }
+    .btn.primary:hover:not(:disabled) {
+        background: var(--color-additional-08);
+        border-color: var(--color-additional-08);
+    }
+}
+
+.btn:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+.btn-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex-shrink: 0;
+}
+
+/* ---------- Infobox ---------- */
+
+.infobox {
+    border: var(--border-width) solid var(--accent);
+}
+
+.infobox-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    padding: 8px 16px;
+    border-bottom: var(--border-width) solid var(--accent);
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--accent);
+}
+
+.infobox-body { padding: 12px 16px; }
+
+/* ---------- Infotext / messages ---------- */
+
+.infotext {
+    margin: 0 0 16px;
+    padding: 4px 0 4px 16px;
+    border-left: 6px solid var(--accent);
+    font-size: .9rem;
+}
+
+.infotext.success { border-color: var(--success); }
+
+.infotext.error { border-color: var(--error); }
+
+.hint {
+    margin: 0;
+    color: var(--muted);
+    font-size: .85rem;
+    text-align: center;
+}
+
+/* ---------- Upload page ---------- */
+
+.upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Mobile: actions and preview share one column, preview sits above the submit button */
+.upload-actions { display: contents; }
+
+.upload-form input[type=file] { display: none; }
+
+.preview { order: 1; display: none; }
+
+.submit-btn { order: 2; }
+
+.upload-actions .hint { order: 3; }
+
+.preview.visible { display: block; }
+
+.preview:not(.visible) img,
+.preview.visible .preview-placeholder { display: none; }
+
+.preview img {
+    display: block;
+    width: 100%;
+    max-height: 55dvh;
+    object-fit: contain;
+}
+
+.preview-placeholder {
+    margin: 0;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* Styleguide "Infobox Hover": filled title bar */
+.preview.dragover .infobox-title {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.pointer-only { display: none; }
+
+/* Devices with a mouse have no camera capture, the file picker is all they get */
+@media (hover: hover) and (pointer: fine) {
+    .camera-btn { display: none; }
+
+    .gallery-btn {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: var(--on-accent);
+    }
+
+    /* Once an image is chosen, "Hochladen" becomes the only primary action */
+    .upload-form:has(.preview.visible) .gallery-btn {
+        border-color: var(--outline);
+        background: transparent;
+        color: var(--outline);
+    }
+
+    .touch-only { display: none; }
+
+    .pointer-only { display: inline; }
+}
+
+/* ---------- Large screens ---------- */
+
+@media (min-width: 768px) {
+    body { padding: 40px 32px; }
+
+    main { max-width: 1080px; }
+
+    h1 { font-size: 4.5rem; }
+
+    .site-header { margin: 0 0 40px; }
+
+    .logo { width: 72px; }
+
+    .narrow { max-width: 640px; }
+
+    .upload-form {
+        display: grid;
+        grid-template-columns: minmax(260px, 1fr) 2fr;
+        gap: 24px;
+        align-items: start;
+    }
+
+    .upload-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .preview,
+    .preview:not(.visible) { display: block; }
+
+    .preview .infobox-body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 360px;
+    }
+
+    .preview img { max-height: 70vh; }
+}

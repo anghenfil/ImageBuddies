@@ -1,0 +1,29 @@
+{{#> layout title="Foto hochladen"}}
+{{#if message}}
+<p class="infotext {{message_kind}}">{{message}}</p>
+{{/if}}
+<form id="upload-form" class="upload-form" action="/upload" method="post" enctype="multipart/form-data">
+    <div class="upload-actions">
+        <label class="btn primary camera-btn" for="camera-input">Foto aufnehmen</label>
+        <input id="camera-input" type="file" accept="image/*" capture="environment">
+
+        <label class="btn gallery-btn" for="gallery-input">
+            <span class="touch-only">Aus Galerie</span>
+            <span class="pointer-only">Bild wählen</span>
+        </label>
+        <input id="gallery-input" type="file" accept="image/*">
+
+        <button class="btn primary submit-btn" id="submit-btn" type="submit" disabled>Hochladen</button>
+        <p class="hint">Maximal 50 MB pro Bild.</p>
+    </div>
+
+    <section class="infobox preview" id="preview">
+        <h2 class="infobox-title">Vorschau</h2>
+        <div class="infobox-body">
+            <p class="preview-placeholder">Noch kein Bild ausgewählt.<br>Du kannst ein Bild auch hierher ziehen.</p>
+            <img id="preview-img" alt="Vorschau">
+        </div>
+    </section>
+</form>
+<script src="/assets/js/upload.js" defer></script>
+{{/layout}}
