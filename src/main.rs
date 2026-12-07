@@ -2,6 +2,7 @@
 extern crate rocket;
 
 mod upload;
+mod composer;
 
 use rocket::Request;
 use rocket::data::{Limits, ToByteUnit};

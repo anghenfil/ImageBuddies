@@ -1,5 +1,6 @@
+use std::io::Cursor;
 use std::path::{Path, PathBuf};
-
+use image::ImageReader;
 use rocket::form::{Errors, Form};
 use rocket::fs::TempFile;
 use rocket::http::ContentType;
@@ -43,6 +44,15 @@ pub async fn upload(form: Result<Form<Upload<'_>>, Errors<'_>>) -> Redirect {
         return Redirect::to(uri!(upload_page(Some("invalid"))));
     }
 
+    let (width, height) = match get_image_metadata(&form.photo).await {
+        Ok(dims) => dims,
+        Err(e) => {
+            log::warn!("Could not read image dimensions: {}", e);
+            return Redirect::to(uri!(upload_page(Some("invalid"))));
+        }
+    };
+    log::debug!("Upload has dimensions {}x{}", width, height);
+
     let path: PathBuf = Path::new(UPLOAD_DIR).join(format!("{}.{}", Uuid::new_v4(), extension));
     // move_copy_to falls back to copying if the temp dir is on another filesystem
     match form.photo.move_copy_to(&path).await {
@@ -55,6 +65,29 @@ pub async fn upload(form: Result<Form<Upload<'_>>, Errors<'_>>) -> Redirect {
             Redirect::to(uri!(upload_page(Some("error"))))
         }
     }
+}
+
+/// Reads width and height from the image header without decoding the whole image.
+async fn get_image_metadata(file: &TempFile<'_>) -> std::io::Result<(u32, u32)> {
+    // small uploads are kept in memory and have no path on disk
+    if let TempFile::Buffered { content } = file {
+        return ImageReader::new(Cursor::new(*content))
+            .with_guessed_format()?
+            .into_dimensions()
+            .map_err(std::io::Error::other);
+    }
+    let path = file.path()
+        .ok_or_else(|| std::io::Error::other("temp file has no path"))?
+        .to_path_buf();
+    // ImageReader uses blocking I/O, so keep it off the async executor
+    rocket::tokio::task::spawn_blocking(move || {
+        ImageReader::open(path)?
+            .with_guessed_format()?
+            .into_dimensions()
+            .map_err(std::io::Error::other)
+    })
+    .await
+    .map_err(std::io::Error::other)?
 }
 
 /// Maps allowed image content types to the file extension used on disk.
