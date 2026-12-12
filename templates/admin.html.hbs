@@ -1,0 +1,43 @@
+{{#> layout title="Admin"}}
+{{#if message}}
+<p class="infotext {{message_kind}}">{{message}}</p>
+{{/if}}
+<div class="admin narrow">
+    <section class="infobox">
+        <h2 class="infobox-title">Warteschlange</h2>
+        <div class="infobox-body">
+            <p class="queue-length"><span class="queue-count">{{queue_length}}</span> {{#if (eq queue_length 1)}}Bild wartet{{else}}Bilder warten{{/if}} auf Partner.</p>
+            <p class="queue-length"><span class="queue-count">{{running_jobs}}</span> {{#if (eq running_jobs 1)}}Bild wird{{else}}Bilder werden{{/if}} gerade verblendet.</p>
+            <a class="hint" href="/admin">Aktualisieren</a>
+        </div>
+    </section>
+
+    <form class="infobox" action="/admin" method="post">
+        <h2 class="infobox-title">Verblendung</h2>
+        <div class="infobox-body admin-form">
+            <label for="images-to-blend">Anzahl Fotos pro Bild</label>
+            <input id="images-to-blend" name="images_to_blend" type="number" required
+                   min="{{min_images_to_blend}}" max="{{max_images_to_blend}}" value="{{images_to_blend}}">
+
+            <label for="compose-mode">Verblendungsmodus</label>
+            <select id="compose-mode" name="compose_mode">
+                {{#each modes}}
+                <option value="{{name}}"{{#if selected}} selected{{/if}}>{{name}} ({{formula}})</option>
+                {{/each}}
+            </select>
+
+            <label for="compose-tasks">Parallele Verblendungen</label>
+            <input id="compose-tasks" name="compose_tasks" type="number" required
+                   min="{{min_compose_tasks}}" value="{{compose_tasks}}">
+            <p class="hint">Jede laufende Verblendung belegt einen CPU-Kern und je nach Fotogröße mehrere GB Arbeitsspeicher.</p>
+
+            <label for="upload-url">Upload-URL für die Slideshow</label>
+            <input id="upload-url" name="upload_url" type="url" placeholder="https://…/upload"
+                   maxlength="{{max_upload_url_length}}" value="{{upload_url}}">
+            <p class="hint">Wird auf <a href="/slideshow">/slideshow</a> als QR-Code angezeigt. Kurze URLs lassen sich aus der Ferne besser scannen.</p>
+
+            <button class="btn primary" type="submit">Speichern</button>
+        </div>
+    </form>
+</div>
+{{/layout}}

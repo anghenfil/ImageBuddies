@@ -5,6 +5,13 @@ const inputs = [cameraInput, galleryInput];
 const preview = document.getElementById('preview') as HTMLElement;
 const previewImg = document.getElementById('preview-img') as HTMLImageElement;
 const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+const nameInput = document.getElementById('name-input') as HTMLInputElement;
+const NAME_STORAGE_KEY = 'imagebuddies-name';
+
+// Remember the name for the next upload. Storage may be unavailable (e.g. private mode), the name is optional anyway
+try {
+    nameInput.value = localStorage.getItem(NAME_STORAGE_KEY) ?? '';
+} catch { /* ignore */ }
 
 for (const input of inputs) {
     input.addEventListener('change', () => {
@@ -47,6 +54,9 @@ preview.addEventListener('drop', (event) => {
 });
 
 form.addEventListener('submit', () => {
+    try {
+        localStorage.setItem(NAME_STORAGE_KEY, nameInput.value.trim());
+    } catch { /* ignore */ }
     submitBtn.disabled = true;
     submitBtn.textContent = 'Lädt hoch…';
 });

@@ -13,6 +13,12 @@
         </label>
         <input id="gallery-input" type="file" accept="image/*">
 
+        <div class="name-field">
+            <label for="name-input">Dein Name <span class="optional">(optional)</span></label>
+            <input id="name-input" name="name" type="text" maxlength="40" autocomplete="nickname"
+                   placeholder="Wird unter dem Bild angezeigt">
+        </div>
+
         <button class="btn primary submit-btn" id="submit-btn" type="submit" disabled>Hochladen</button>
         <p class="hint">Maximal 50 MB pro Bild.</p>
     </div>

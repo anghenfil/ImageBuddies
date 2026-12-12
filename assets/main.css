@@ -282,6 +282,7 @@ a { color: var(--accent); }
 
 .preview { order: 1; display: none; }
 
+.name-field,
 .submit-btn { order: 2; }
 
 .upload-actions .hint { order: 3; }
@@ -334,6 +335,165 @@ a { color: var(--accent); }
     .pointer-only { display: inline; }
 }
 
+.name-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.name-field .optional { color: var(--muted); }
+
+/* Spacing comes from the form's gap here */
+.name-field input[type=text] { margin-bottom: 0; }
+
+/* ---------- Gallery (start page) ---------- */
+
+/* Columns are created by gallery.ts, gap must match GAP there */
+.gallery {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.gallery-column {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.gallery-card {
+    margin: 0;
+    border: var(--border-width) solid var(--accent);
+}
+
+.gallery-card a {
+    display: block;
+    /* Placeholder while the image is loading */
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.gallery-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    opacity: 0;
+    transition: opacity .3s;
+}
+
+.gallery-card img.loaded { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery-card img { transition: none; }
+}
+
+.gallery-card figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 12px;
+    border-top: var(--border-width) solid var(--accent);
+}
+
+.name {
+    padding: 0 8px;
+    color: var(--color-dark);
+    font-size: .85rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.name.c0 { background: var(--color-primary); }
+.name.c1 { background: var(--color-additional-01); }
+.name.c2 { background: var(--color-additional-02); }
+.name.c3 { background: var(--color-additional-04); }
+.name.c4 { background: var(--color-additional-06); }
+.name.c5 { background: var(--color-additional-07); }
+.name.c6 { background: var(--color-additional-03); }
+
+.name.anonymous {
+    background: transparent;
+    color: var(--muted);
+    outline: 1px dashed var(--muted);
+    outline-offset: -1px;
+}
+
+.gallery-status { margin: 24px 0; }
+
+.gallery-status:empty { display: none; }
+
+.link-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Sticks to the bottom of the screen while scrolling through the gallery */
+.upload-cta-bar {
+    position: sticky;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+.upload-cta {
+    box-shadow: 0 0 0 6px var(--bg);
+}
+
+/* ---------- Admin page ---------- */
+
+.admin {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.queue-length { margin: 0 0 8px; }
+
+.queue-count {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--accent);
+}
+
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.admin-form input,
+.admin-form select,
+.name-field input {
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    border: var(--border-width) solid var(--outline);
+    border-radius: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+}
+
+.admin-form input:focus-visible,
+.admin-form select:focus-visible,
+.name-field input:focus-visible {
+    outline: var(--border-width) solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Belongs to the input above it, so pull it up into the input's bottom margin */
+.admin-form .hint {
+    margin: -12px 0 12px;
+    text-align: left;
+}
+
 /* ---------- Large screens ---------- */
 
 @media (min-width: 768px) {
@@ -373,4 +533,111 @@ a { color: var(--accent); }
     }
 
     .preview img { max-height: 70vh; }
+
+    .upload-cta { max-width: 360px; }
 }
+
+/* ---------- Slideshow (projector) ---------- */
+
+/* Fills exactly one screen: header on top, below it the current image and a column with the QR code on the right */
+body.slideshow {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2vh 2vw;
+    height: 100dvh;
+    min-height: 0;
+    padding: 2vh 2vw;
+    overflow: hidden;
+    cursor: none;
+}
+
+.slideshow-header {
+    grid-column: 1 / -1;
+    align-items: center;
+    margin: 0;
+}
+
+.slideshow-header h1 { font-size: clamp(3rem, 8vh, 7rem); }
+
+.slideshow-header .logo { width: clamp(44px, 9vh, 120px); }
+
+/* Own column at the bottom right, so it never covers the slides */
+.slideshow-upload {
+    align-self: end;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1vh;
+    max-width: 25vw;
+}
+
+.qr-code svg {
+    display: block;
+    /* Big enough to scan from across the room */
+    width: clamp(120px, 20vh, 320px);
+    height: auto;
+}
+
+.upload-url {
+    margin: 0;
+    color: var(--accent);
+    font-size: clamp(1rem, 2.2vh, 2rem);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.slideshow-upload .infotext { margin: 0; }
+
+/* Slides are stacked on top of each other and cross-faded by slideshow.ts */
+.slideshow-stage {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1vh;
+    margin: 0;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.slide.visible { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+    .slide { transition: none; }
+}
+
+.slide img {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    object-fit: contain;
+}
+
+.slide figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.slide .name { font-size: clamp(.85rem, 2vh, 1.6rem); }
+
+.slideshow-status {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(1rem, 3vh, 2.5rem);
+}
+
+.slideshow-status:empty { display: none; }

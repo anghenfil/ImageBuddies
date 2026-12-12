@@ -5,7 +5,8 @@ edition = "2024"
 
 [dependencies]
 log = "0.4.35"
-rocket = "0.5.4"
+rocket = { version = "0.5.4", features = ["json"] }
 rocket_dyn_templates = { version = "0.3.0", features = ["handlebars"] }
 uuid = { version = "1.29.3", features = ["v4"] }
 image = "0.25.10"
+qrcode = { version = "0.15.0", default-features = false, features = ["svg"] }

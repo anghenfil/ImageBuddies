@@ -5,14 +5,19 @@ use rocket::form::{Errors, Form};
 use rocket::fs::TempFile;
 use rocket::http::ContentType;
 use rocket::response::Redirect;
+use rocket::State;
 use rocket_dyn_templates::{Template, context};
 use uuid::Uuid;
+use crate::composer::{QueuedImage, Worker};
 
 pub const UPLOAD_DIR: &str = "data/uploads";
+/// Longer names are cut off, they are shown below the composed images
+pub const MAX_NAME_LENGTH: usize = 40;
 
 #[derive(FromForm)]
 pub struct Upload<'r> {
     photo: TempFile<'r>,
+    name: Option<String>,
 }
 
 #[get("/upload?<status>")]
@@ -27,7 +32,7 @@ pub fn upload_page(status: Option<&str>) -> Template {
 }
 
 #[post("/upload", data = "<form>")]
-pub async fn upload(form: Result<Form<Upload<'_>>, Errors<'_>>) -> Redirect {
+pub async fn upload(form: Result<Form<Upload<'_>>, Errors<'_>>, worker: &State<Worker>) -> Redirect {
     let mut form = match form {
         Ok(form) => form,
         Err(errors) => {
@@ -41,6 +46,7 @@ pub async fn upload(form: Result<Form<Upload<'_>>, Errors<'_>>) -> Redirect {
         return Redirect::to(uri!(upload_page(Some("invalid"))));
     };
     if form.photo.len() == 0 {
+        log::warn!("Rejected empty upload");
         return Redirect::to(uri!(upload_page(Some("invalid"))));
     }
 
@@ -56,15 +62,21 @@ pub async fn upload(form: Result<Form<Upload<'_>>, Errors<'_>>) -> Redirect {
     let path: PathBuf = Path::new(UPLOAD_DIR).join(format!("{}.{}", Uuid::new_v4(), extension));
     // move_copy_to falls back to copying if the temp dir is on another filesystem
     match form.photo.move_copy_to(&path).await {
-        Ok(()) => {
-            log::info!("Saved upload to {}", path.display());
-            Redirect::to(uri!(upload_page(Some("ok"))))
-        }
+        Ok(()) => log::info!("Saved upload to {}", path.display()),
         Err(e) => {
             log::error!("Failed to save upload to {}: {}", path.display(), e);
-            Redirect::to(uri!(upload_page(Some("error"))))
+            return Redirect::to(uri!(upload_page(Some("error"))));
         }
     }
+
+    let queued = QueuedImage::new(path, width as usize, height as usize)
+        .with_submitter_name(form.name.as_deref().and_then(clean_name));
+    if let Err(e) = worker.queue_image(queued).await {
+        log::error!("Failed to hand upload {} to the compose worker: {}", e.0.path().display(), e);
+        return Redirect::to(uri!(upload_page(Some("error"))));
+    }
+    log::debug!("Handed upload to the compose worker");
+    Redirect::to(uri!(upload_page(Some("ok"))))
 }
 
 /// Reads width and height from the image header without decoding the whole image.
@@ -90,6 +102,16 @@ async fn get_image_metadata(file: &TempFile<'_>) -> std::io::Result<(u32, u32)> 
     .map_err(std::io::Error::other)?
 }
 
+/// Trims the name and limits its length, returns None for empty names
+fn clean_name(name: &str) -> Option<String>{
+    let name: String = name.trim().chars()
+        .filter(|c| !c.is_control())
+        .take(MAX_NAME_LENGTH)
+        .collect();
+    let name = name.trim_end();
+    if name.is_empty() { None } else { Some(name.to_string()) }
+}
+
 /// Maps allowed image content types to the file extension used on disk.
 fn image_extension(content_type: &ContentType) -> Option<&'static str> {
     if !content_type.top().eq("image") {
@@ -105,5 +127,24 @@ fn image_extension(content_type: &ContentType) -> Option<&'static str> {
         "heif" => Some("heif"),
         "avif" => Some("avif"),
         _ => None,
+    }
+}
+
+#[cfg(test)]
+mod tests{
+    use super::*;
+
+    #[test]
+    fn clean_name_trims_and_drops_empty(){
+        assert_eq!(clean_name("  Ada  "), Some("Ada".to_string()));
+        assert_eq!(clean_name("   "), None);
+        assert_eq!(clean_name(""), None);
+        assert_eq!(clean_name("A\nda"), Some("Ada".to_string()));
+    }
+
+    #[test]
+    fn clean_name_limits_length_in_chars(){
+        let name = clean_name(&"ä".repeat(100)).unwrap();
+        assert_eq!(name.chars().count(), MAX_NAME_LENGTH);
     }
 }
