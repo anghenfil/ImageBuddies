@@ -133,6 +133,7 @@ pub struct Texts{
     pub slideshow_label: &'static str,
     pub qr_label: &'static str,
     pub no_upload_url: &'static str,
+    pub description: &'static str,
 }
 
 static DE: Texts = Texts{
@@ -166,6 +167,7 @@ static DE: Texts = Texts{
     slideshow_label: "Neueste verblendete Bilder",
     qr_label: "QR-Code zum Hochladen",
     no_upload_url: "Keine Upload-URL eingestellt. Bitte unter /admin festlegen.",
+    description: "Lade ein Bild hoch, dein Bild wird dann mit Bildern anderer Menschen verblendet! Erschafft zusammen Kunst."
 };
 
 static EN: Texts = Texts{
@@ -199,6 +201,8 @@ static EN: Texts = Texts{
     slideshow_label: "Latest blended images",
     qr_label: "QR code for uploading",
     no_upload_url: "No upload URL set. Please set one under /admin.",
+
+    description: "Upload an image and your image will be blended with images from other Creatures! Make Art Together."
 };
 
 #[cfg(test)]

@@ -12,6 +12,7 @@ const de = {
     loadFailed: 'Bilder konnten nicht geladen werden.',
     retry: 'Erneut versuchen',
     uploading: 'Lädt hoch…',
+    description: 'Lade ein Bild hoch, dein Bild wird dann mit Bildern anderer Menschen verblendet! Erschafft zusammen Kunst.'
 };
 
 const en: typeof de = {
@@ -26,6 +27,7 @@ const en: typeof de = {
     loadFailed: 'Images could not be loaded.',
     retry: 'Try again',
     uploading: 'Uploading…',
+    description: 'Upload an image and your image will be blended with images from other Creatures! Make Art Together.'
 };
 
 export const t = document.documentElement.lang === 'en' ? en : de;
