@@ -1,3 +1,5 @@
+import { t } from './i18n';
+
 const form = document.getElementById('upload-form') as HTMLFormElement;
 const cameraInput = document.getElementById('camera-input') as HTMLInputElement;
 const galleryInput = document.getElementById('gallery-input') as HTMLInputElement;
@@ -58,7 +60,7 @@ form.addEventListener('submit', () => {
         localStorage.setItem(NAME_STORAGE_KEY, nameInput.value.trim());
     } catch { /* ignore */ }
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Lädt hoch…';
+    submitBtn.textContent = t.uploading;
 });
 
 // Drop the status message from the URL so a reload doesn't show it again

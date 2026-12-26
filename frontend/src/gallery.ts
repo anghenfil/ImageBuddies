@@ -1,5 +1,6 @@
 import { GalleryImage, GalleryPage } from './api';
 import { appendNameChips } from './names';
+import { t } from './i18n';
 
 /** Minimum column width in px, the gallery gets as many columns as fit */
 const MIN_COLUMN_WIDTH = 300;
@@ -73,9 +74,7 @@ function createCard(image: GalleryImage): Card {
     img.width = image.width;
     img.height = image.height;
     img.style.aspectRatio = `${image.width} / ${image.height}`;
-    img.alt = image.names.length > 0
-        ? `Verblendetes Bild mit Fotos von ${image.names.join(', ')}`
-        : 'Verblendetes Bild';
+    img.alt = t.imageAlt(image.names);
     img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
     link.append(img);
     figure.append(link);
@@ -93,7 +92,7 @@ function showStatus(text: string, retry = false) {
         const button = document.createElement('button');
         button.className = 'link-button';
         button.type = 'button';
-        button.textContent = 'Erneut versuchen';
+        button.textContent = t.retry;
         button.addEventListener('click', () => loadMore());
         statusText.append(' ', button);
     }
@@ -106,7 +105,7 @@ function sentinelNearViewport(): boolean {
 async function loadMore() {
     if (loading || done) return;
     loading = true;
-    showStatus('Lade Bilder…');
+    showStatus(t.loadingImages);
 
     try {
         const url = new URL('/api/gallery', location.origin);
@@ -124,13 +123,13 @@ async function loadMore() {
         done = next === null;
 
         if (cards.length === 0) {
-            showStatus('Noch keine Bilder. Lade das erste Foto hoch!');
+            showStatus(t.noImagesYet);
         } else {
-            showStatus(done ? 'Das waren alle Bilder.' : '');
+            showStatus(done ? t.allImagesShown : '');
         }
     } catch (error) {
         console.error('Failed to load gallery page', error);
-        showStatus('Bilder konnten nicht geladen werden.', true);
+        showStatus(t.loadFailed, true);
         loading = false;
         return;
     }

@@ -1,3 +1,5 @@
+import { t } from './i18n';
+
 /** Number of name colors in main.css (.name.c0 ...) */
 const NAME_COLORS = 7;
 
@@ -20,7 +22,7 @@ export function appendNameChips(container: HTMLElement, names: string[], anonymo
     if (anonymous > 0) {
         const chip = document.createElement('span');
         chip.className = 'name anonymous';
-        chip.textContent = names.length > 0 ? `+ ${anonymous} anonym` : 'Anonym';
+        chip.textContent = names.length > 0 ? t.moreAnonymous(anonymous) : t.anonymous;
         container.append(chip);
     }
 }

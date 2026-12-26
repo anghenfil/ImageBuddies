@@ -3,6 +3,7 @@ use rocket::response::Redirect;
 use rocket::serde::Serialize;
 use rocket::State;
 use rocket_dyn_templates::{Template, context};
+use crate::i18n::Lang;
 use crate::composer::{is_valid_upload_url, ComposeMode, Settings, Worker, MAX_IMAGES_TO_BLEND, MAX_UPLOAD_URL_LENGTH, MIN_COMPOSE_TASKS,
                       MIN_IMAGES_TO_BLEND};
 
@@ -46,7 +47,10 @@ pub fn admin_page(status: Option<&str>, worker: &State<Worker>) -> Template{
         })
         .collect();
 
+    // Not translated, but the layout needs the texts
     Template::render("admin.html", context!{
+        lang: Lang::De.code(),
+        t: Lang::De.texts(),
         message_kind,
         message,
         queue_length: worker.queue_length(),

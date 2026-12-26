@@ -1,5 +1,6 @@
 import { GalleryImage, GalleryPage } from './api';
 import { appendNameChips } from './names';
+import { t } from './i18n';
 
 /** Number of latest composed images that are shown in turn */
 const SLIDE_COUNT = 5;
@@ -43,9 +44,7 @@ function nextImage(): GalleryImage | null {
 function createSlide(image: GalleryImage, img: HTMLImageElement): HTMLElement {
     const figure = document.createElement('figure');
     figure.className = 'slide';
-    img.alt = image.names.length > 0
-        ? `Verblendetes Bild mit Fotos von ${image.names.join(', ')}`
-        : 'Verblendetes Bild';
+    img.alt = t.imageAlt(image.names);
     figure.append(img);
 
     const caption = document.createElement('figcaption');
@@ -121,7 +120,7 @@ async function poll() {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const page: GalleryPage = await response.json();
         receive(page.images);
-        if (slides.length === 0) statusText.textContent = 'Noch keine Bilder. Lade das erste Foto hoch!';
+        if (slides.length === 0) statusText.textContent = t.noImagesYet;
     } catch (error) {
         // Keep showing the current images, the server may just be restarting
         console.error('Failed to load latest images', error);

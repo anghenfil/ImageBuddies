@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="{{lang}}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,9 +13,18 @@
 <main>
     <header class="site-header">
         <h1>{{title}}</h1>
-        <a href="/" aria-label="Startseite">
-            <img class="logo" src="/assets/40c3-styleguide/Assets/Logos/40C3_Logo_0.svg" alt="40C3">
-        </a>
+        <div class="header-end">
+            {{#if lang_switch}}
+            <nav class="lang-switch" aria-label="{{t.language}}">
+                <a href="/lang/de" hreflang="de" lang="de"{{#if (eq lang "de")}} aria-current="true"{{/if}}>de</a>
+                <span aria-hidden="true">/</span>
+                <a href="/lang/en" hreflang="en" lang="en"{{#if (eq lang "en")}} aria-current="true"{{/if}}>en</a>
+            </nav>
+            {{/if}}
+            <a href="/" aria-label="{{t.home}}">
+                <img class="logo" src="/assets/40c3-styleguide/Assets/Logos/40C3_Logo_0.svg" alt="40C3">
+            </a>
+        </div>
     </header>
     {{> @partial-block}}
 </main>

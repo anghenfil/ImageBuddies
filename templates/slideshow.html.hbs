@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="{{lang}}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,15 +12,15 @@
     <h1>ImageBuddies</h1>
     <img class="logo" src="/assets/40c3-styleguide/Assets/Logos/40C3_Logo_0.svg" alt="40C3">
 </header>
-<section id="slideshow-stage" class="slideshow-stage" aria-label="Neueste verblendete Bilder" aria-live="polite">
-    <p id="slideshow-status" class="slideshow-status hint">Lade Bilder…</p>
+<section id="slideshow-stage" class="slideshow-stage" aria-label="{{t.slideshow_label}}" aria-live="polite">
+    <p id="slideshow-status" class="slideshow-status hint">{{t.loading_images}}</p>
 </section>
 <aside class="slideshow-upload">
     {{#if qr_svg}}
-    <div class="qr-code" role="img" aria-label="QR-Code zum Hochladen">{{{qr_svg}}}</div>
+    <div class="qr-code" role="img" aria-label="{{t.qr_label}}">{{{qr_svg}}}</div>
     <p class="upload-url">{{upload_url}}</p>
     {{else}}
-    <p class="infotext error">Keine Upload-URL eingestellt. Bitte unter /admin festlegen.</p>
+    <p class="infotext error">{{t.no_upload_url}}</p>
     {{/if}}
 </aside>
 <script src="/assets/js/slideshow.js" defer></script>

@@ -1,33 +1,33 @@
-{{#> layout title="Foto hochladen"}}
+{{#> layout title=t.upload_title}}
 {{#if message}}
 <p class="infotext {{message_kind}}">{{message}}</p>
 {{/if}}
 <form id="upload-form" class="upload-form" action="/upload" method="post" enctype="multipart/form-data">
     <div class="upload-actions">
-        <label class="btn primary camera-btn" for="camera-input">Foto aufnehmen</label>
+        <label class="btn primary camera-btn" for="camera-input">{{t.take_photo}}</label>
         <input id="camera-input" type="file" accept="image/*" capture="environment">
 
         <label class="btn gallery-btn" for="gallery-input">
-            <span class="touch-only">Aus Galerie</span>
-            <span class="pointer-only">Bild wählen</span>
+            <span class="touch-only">{{t.from_gallery}}</span>
+            <span class="pointer-only">{{t.choose_image}}</span>
         </label>
         <input id="gallery-input" type="file" accept="image/*">
 
         <div class="name-field">
-            <label for="name-input">Dein Name <span class="optional">(optional)</span></label>
+            <label for="name-input">{{t.your_name}} <span class="optional">{{t.optional}}</span></label>
             <input id="name-input" name="name" type="text" maxlength="40" autocomplete="nickname"
-                   placeholder="Wird unter dem Bild angezeigt">
+                   placeholder="{{t.name_placeholder}}">
         </div>
 
-        <button class="btn primary submit-btn" id="submit-btn" type="submit" disabled>Hochladen</button>
-        <p class="hint">Maximal 50 MB pro Bild.</p>
+        <button class="btn primary submit-btn" id="submit-btn" type="submit" disabled>{{t.upload}}</button>
+        <p class="hint">{{t.max_size}}</p>
     </div>
 
     <section class="infobox preview" id="preview">
-        <h2 class="infobox-title">Vorschau</h2>
+        <h2 class="infobox-title">{{t.preview}}</h2>
         <div class="infobox-body">
-            <p class="preview-placeholder">Noch kein Bild ausgewählt.<br>Du kannst ein Bild auch hierher ziehen.</p>
-            <img id="preview-img" alt="Vorschau">
+            <p class="preview-placeholder">{{t.no_image_selected}}<br>{{t.drop_hint}}</p>
+            <img id="preview-img" alt="{{t.preview}}">
         </div>
     </section>
 </form>

@@ -9,6 +9,7 @@ use rocket::State;
 use rocket_dyn_templates::{Template, context};
 use uuid::Uuid;
 use crate::composer::{QueuedImage, Worker};
+use crate::i18n::Lang;
 
 pub const UPLOAD_DIR: &str = "data/uploads";
 /// Longer names are cut off, they are shown below the composed images
@@ -21,14 +22,15 @@ pub struct Upload<'r> {
 }
 
 #[get("/upload?<status>")]
-pub fn upload_page(status: Option<&str>) -> Template {
+pub fn upload_page(status: Option<&str>, lang: Lang) -> Template {
+    let t = lang.texts();
     let (message_kind, message) = match status {
-        Some("ok") => ("success", "Foto erfolgreich hochgeladen!"),
-        Some("invalid") => ("error", "Bitte wähle ein gültiges Bild aus."),
-        Some("error") => ("error", "Upload fehlgeschlagen. Ist das Bild evtl. zu groß?"),
+        Some("ok") => ("success", t.upload_ok),
+        Some("invalid") => ("error", t.upload_invalid),
+        Some("error") => ("error", t.upload_error),
         _ => ("", ""),
     };
-    Template::render("upload.html", context! { message_kind, message })
+    Template::render("upload.html", context! { lang: lang.code(), t, lang_switch: true, message_kind, message })
 }
 
 #[post("/upload", data = "<form>")]

@@ -3,15 +3,18 @@ use qrcode::render::svg;
 use rocket::State;
 use rocket_dyn_templates::{Template, context};
 use crate::composer::Worker;
+use crate::i18n::Lang;
 
 // Meant to run unattended on a projector: shows the latest composed images (see slideshow.ts)
 // and a QR code linking to the upload page
 
 #[get("/slideshow")]
-pub fn slideshow_page(worker: &State<Worker>) -> Template{
+pub fn slideshow_page(worker: &State<Worker>, lang: Lang) -> Template{
     let upload_url = worker.settings().upload_url;
     let qr_svg = if upload_url.is_empty(){ None } else { qr_svg(&upload_url) };
     Template::render("slideshow.html", context!{
+        lang: lang.code(),
+        t: lang.texts(),
         upload_url,
         qr_svg,
     })
